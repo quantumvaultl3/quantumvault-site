@@ -1,0 +1,280 @@
+<!doctype html><html lang="en"><head>
+<base href="/quantumvault-site/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuantumVault · quantum-proof L3 on Elysium</title>
+<meta name="description" content="QuantumVault ($QVLT) is a quantum-proof Layer 3 on Elysium: a post-quantum chain and DEX. Every transaction is signed with ML-DSA (FIPS 204) and every block is sealed again with SLH-DSA (FIPS 205).">
+<meta property="og:title" content="QuantumVault · quantum-proof L3 on Elysium"><meta property="og:description" content="A post-quantum chain and DEX on Elysium. Every transfer, swap and token launch signed with NIST post-quantum signatures. Testnet live."><meta property="og:image" content="https://quantumvault.invalid/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/quantumvault-site/favicon.svg"><link rel="stylesheet" href="/quantumvault-site/qvault.css">
+<style>
+section{position:relative;padding:clamp(80px,10vw,140px) 0}
+.disp{font:500 clamp(36px,6.4vw,84px)/1 var(--display);font-stretch:118%;letter-spacing:-.025em;color:var(--head)}
+.spread{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}.spread .disp{white-space:nowrap}
+.labels{display:flex;align-items:center;gap:14px;margin-bottom:18px}.labels span{font:400 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--fog);white-space:nowrap}.labels i{flex:1;height:1px;background:var(--line)}
+.lead{max-width:600px;margin:34px auto 0;text-align:center;color:var(--fog);font-size:15px;line-height:1.7}.lead b{color:var(--ice);font-weight:400}.lead a{color:var(--hi)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}.reveal.in{opacity:1;transform:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+/* hero */
+#top{height:100vh;min-height:620px;padding:0;position:sticky;top:0;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+#field{position:absolute;inset:0;width:100%;height:100%}
+.hero-h{position:relative;text-align:center;font:500 clamp(44px,8.6vw,132px)/.94 var(--display);font-stretch:118%;letter-spacing:-.035em;color:var(--head);text-shadow:0 0 40px #000000,0 0 80px #000000,0 0 120px #000000;padding:0 20px}
+.hero-h b{font-weight:500;color:var(--hi);display:inline-block;min-width:1ch}
+.hero-s{position:relative;margin-top:26px;font:400 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--fog);text-align:center;padding:0 20px;text-shadow:0 0 20px #000000,0 0 40px #000000}.hero-s b{color:var(--ice);font-weight:400}
+.cue{position:absolute;bottom:58px;left:50%;transform:translateX(-50%);width:22px;height:22px;border:1px solid var(--line2);border-radius:4px;display:flex;align-items:center;justify-content:center;font:10px var(--mono);color:var(--fog)}
+.over{position:relative;z-index:1;background:var(--void)}
+/* threat */
+.ledger{margin-top:56px;padding:22px 26px}
+.ledger .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.ledger .yr{font:500 34px var(--display);font-stretch:112%}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0}.cols>div{padding:8px 26px 8px 0}.cols>div+div{border-left:1px solid var(--line);padding:8px 0 8px 26px}
+.lrow{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.lrow span:first-child{color:var(--fog)}.lrow span:last-child{font:400 12px var(--mono);color:var(--ice);transition:color .3s;text-align:right}
+.lrow span.open{color:var(--bad)}.lrow span.held{color:var(--hi)}
+.prim{display:grid;grid-template-columns:repeat(3,1fr) 1.2fr;margin-top:70px}.prim>div{padding:18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:120px;display:flex;flex-direction:column;justify-content:space-between}
+.prim>div:nth-child(n+5){border-bottom:0}.prim .ex{grid-row:span 2;border-right:0;border-bottom:0;align-items:center;justify-content:center;gap:10px;text-align:center}.prim .ex strong{font:500 clamp(70px,9vw,120px)/.9 var(--display);font-stretch:118%;color:var(--hi)}.prim b{font-weight:500;font-size:14px}
+/* design cards */
+.mark{display:flex;gap:22px;align-items:flex-start}.mark svg{width:54px;height:54px;flex:none}.mark h2{font:400 clamp(26px,3vw,38px)/1.2 var(--display);font-stretch:100%;color:var(--fog);max-width:700px}.mark h2 b{color:var(--ice);font-weight:500}
+.cards{display:flex;gap:20px;overflow-x:auto;padding:46px 0 10px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.cards .card{flex:0 0 300px;scroll-snap-align:start;padding:22px;min-height:320px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .3s,background .3s}.cards .card:hover{border-color:var(--line2);background:var(--graphite)}
+.cards h4{font:500 30px/1.05 var(--display);font-stretch:112%;margin-top:22px;color:var(--ice)}.cards p{color:var(--fog);font-size:13px;line-height:1.6;margin-top:14px}.cards .rep{font:400 11px/1.5 var(--mono);color:var(--steel);border-top:1px solid var(--line);padding-top:12px;margin-top:18px}.cards .rep b{color:var(--fog);font-weight:400}
+/* dex sheet */
+.sheet{background:var(--carbon);border:1px solid var(--line);border-radius:24px;padding:clamp(28px,4vw,56px);margin:0 max(12px,1vw)}
+.gap-h{text-align:center}.pay{display:grid;grid-template-columns:420px 1fr;gap:60px;margin-top:60px;align-items:start}
+.onchain{position:sticky;top:110px;padding:22px;background:var(--void)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chips span{font:400 11px var(--mono);border:1px solid var(--line2);border-radius:999px;padding:4px 10px;color:var(--fog)}
+.steps>div{padding:30px 0;border-bottom:1px solid var(--line)}.steps>div:first-child{padding-top:0}.steps>div:last-child{border-bottom:0}.steps h5{font:500 22px/1.25 var(--display);margin:10px 0}.steps p{color:var(--fog);font-size:14px;line-height:1.7;max-width:560px}
+/* launchpad */
+.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}.sizes>div{padding:22px;border-radius:14px;border:1px solid var(--line);background:var(--carbon)}.sizes b{display:block;font:500 42px/1 var(--display);font-stretch:112%;margin:14px 0 12px;font-variant-numeric:tabular-nums}.sizes p{color:var(--fog);font-size:13px;line-height:1.6}
+.toks{margin-top:16px}.tok{display:grid;grid-template-columns:44px 1fr auto auto;gap:16px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font:400 13px var(--mono)}.tok:last-child{border:0}.tok:hover{background:var(--graphite)}.tok img{width:44px;height:44px;object-fit:cover;border:1px solid var(--line2)}.tok b{font:500 17px var(--display);display:block}.tok small{color:var(--fog);font-size:11px}
+.tag{font:400 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line2);color:var(--fog);padding:3px 8px;border-radius:4px;white-space:nowrap}.tag.on{color:var(--hi);border-color:var(--hi)}
+/* stack + compare */
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px}.cmp>div{padding:26px;border-right:1px solid var(--line)}.cmp>div:last-child{border-right:0}.cmp>div:first-child{background:var(--graphite)}
+.cmp h4{font:500 clamp(38px,4.4vw,54px)/1 var(--display);font-stretch:112%;margin:10px 0 8px}.cmp .k{border-top:1px solid var(--line);padding:12px 0}.cmp .k span{display:block;font:400 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--fog);margin-bottom:4px}.cmp .k b{font-weight:400;font-size:14px}
+.cmp>div:not(:first-child) h4{color:var(--steel)}.cmp>div:first-child h4{color:var(--hi)}
+.bt{margin-top:20px}.bt .r{display:grid;grid-template-columns:80px 1fr 1.4fr auto;gap:18px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);font:400 12.5px var(--mono)}.bt .r:last-child{border:0}.bt .r b{font:500 19px var(--display)}.bt .tr{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--fog)}
+/* live */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
+.stats div{background:var(--carbon);padding:18px 20px}.stats span{font:400 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--fog);display:block}.stats b{font:500 30px var(--display);font-stretch:112%;display:block;margin-top:6px;font-variant-numeric:tabular-nums}
+.blk{display:grid;grid-template-columns:96px 1fr auto;gap:16px;padding:12px 20px;border-bottom:1px solid var(--line);font:400 12.5px var(--mono);align-items:center}.blk:last-child{border:0}.blk:hover{background:var(--graphite)}.blk .h{color:var(--hi)}.blk .x{color:var(--fog);font-size:11.5px}
+/* roadmap */
+.tline{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:56px;position:relative;padding-top:30px}.tline:before{content:'';position:absolute;top:4px;left:0;right:0;height:1px;background:var(--line2)}
+.tline>div{position:relative}.tline>div:before{content:'';position:absolute;top:-30px;left:0;width:7px;height:7px;background:var(--hi)}.tline .ph{display:flex;justify-content:space-between;font:400 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--fog);margin-bottom:10px}.tline .ph b{color:var(--ice);font-weight:400}.tline .ph span.live{color:var(--hi)}
+.tline p{font-size:13px;color:var(--fog);line-height:1.6}.tline p strong{color:var(--ice);font-weight:500}.tline a{color:var(--hi)}
+/* faq */
+.faq{margin-top:56px;border-top:1px solid var(--line)}.faq>div{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;padding:26px 0;border-bottom:1px solid var(--line)}.faq h5{font:500 19px/1.35 var(--display)}.faq p{color:var(--fog);font-size:14px;line-height:1.7}.faq a{color:var(--hi)}.faq b{color:var(--ice);font-weight:400}
+/* follow */
+.follow{min-height:720px;display:flex;align-items:center;overflow:hidden}#rays{position:absolute;inset:0;width:100%;height:100%}
+.follow .wrap{position:relative;display:grid;grid-template-columns:1fr 2fr 1fr;align-items:end;gap:20px;width:100%}
+.follow h2{font:500 clamp(40px,6vw,84px)/1 var(--display);font-stretch:118%;text-align:center;color:var(--ice);letter-spacing:-.02em}
+.follow .side a{display:inline-block;margin-right:16px;font-size:13px}.follow .side p{font:400 12px var(--mono);color:var(--fog);margin-top:6px}
+.ca{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);padding:9px 14px;border-radius:8px;cursor:pointer;font:400 12px var(--mono);max-width:100%}.ca code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+footer.foot{margin-top:0}
+@media(max-width:900px){.cols{grid-template-columns:1fr}.cols>div+div{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}.prim{grid-template-columns:1fr 1fr}.prim>div:nth-child(n+5){border-bottom:1px solid var(--line)}.prim .ex{grid-column:span 2;grid-row:auto;min-height:170px}
+  .pay{grid-template-columns:1fr;gap:34px}.onchain{position:relative;top:0}.cmp{grid-template-columns:1fr}.cmp>div{border-right:0;border-bottom:1px solid var(--line)}.sizes{grid-template-columns:1fr 1fr}.tline{grid-template-columns:1fr;padding-top:0}.tline:before,.tline>div:before{display:none}
+  .faq>div{grid-template-columns:1fr;gap:10px}.follow .wrap{grid-template-columns:1fr;text-align:center}.follow .side{text-align:center!important}.spread .disp{white-space:normal}.stats{grid-template-columns:1fr 1fr}.bt .r{grid-template-columns:60px 1fr auto}.bt .r .tr{display:none}.tok{grid-template-columns:44px 1fr auto}.tok>:nth-child(3){display:none}.labels{gap:8px}.labels span{letter-spacing:.12em}}
+@media(max-width:520px){.sizes{grid-template-columns:1fr}.blk{grid-template-columns:76px 1fr}.blk>:last-child{display:none}}
+</style></head><body>
+<section id="top"><canvas id="field"></canvas><h1 class="hero-h">Quantum-proof L3<br>on <b>Elysium.</b></h1><p class="hero-s">Post-quantum chain + DEX · $QVLT · qvault-1</p><a class="cue" href="#threat" aria-label="scroll">↓</a></section>
+
+<div class="over">
+<section id="threat"><div class="wrap">
+  <div class="labels reveal"><span>what</span><i></i><span>one</span><i></i><span>quantum</span><i></i><span>computer</span><i></i><span>does</span></div>
+  <div class="spread reveal"><span class="disp">One algorithm.</span><span class="disp">Every lock.</span></div>
+  <p class="lead reveal">Bitcoin, Ethereum, Solana and nearly every major chain sign with elliptic curves. Shor's algorithm solves that maths on a large enough quantum computer. A public key that has appeared on chain can be copied today and attacked later, and <b>no fork can pull a published key back.</b> QuantumVault never publishes one: addresses are a hash of a lattice key.</p>
+  <div class="frame ledger reveal"><div class="top"><span class="cap">● <span id="phase">record</span>.</span><span class="yr" id="yr">2026</span></div>
+    <div class="cols"><div><div class="cap" style="margin-bottom:8px">an elliptic-curve chain</div><div id="colA"></div><div class="cap" style="margin-top:12px" id="noteA">public keys copied and kept</div></div>
+    <div><div class="cap" style="margin-bottom:8px">quantumvault · qv1 address</div><div id="colB"></div><div class="cap" style="margin-top:12px" id="noteB">public keys copied and kept</div></div></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="pbtn" id="replay">replay ↺</button></div></div>
+  <div class="prim frame reveal">
+    <div><b>Wallet keys</b><span class="cap">ML-DSA-44 · lattice</span></div><div><b>Block signatures</b><span class="cap">ML-DSA-65 · lattice</span></div><div><b>Second block signature</b><span class="cap">SLH-DSA · hash-based</span></div>
+    <div class="ex"><strong>0</strong><span class="cap">elliptic curves on the chain</span><a class="pbtn" href="#design" style="margin-top:12px">see the design →</a></div>
+    <div><b>DEX swaps</b><span class="cap">ML-DSA-44 · lattice</span></div><div><b>Token launches</b><span class="cap">ML-DSA-44 · lattice</span></div><div><b>Every hash</b><span class="cap">SHA3-256</span></div>
+  </div>
+  <p class="lead reveal">The vault has one kind of lock. <b>Post-quantum signatures are the only ones the chain accepts</b>, from the first block, in the wallet, the DEX, the launchpad, the safes and the validator set.</p>
+</div></section>
+
+<section id="design"><div class="wrap">
+  <div class="labels reveal"><span>a</span><i></i><span>lock</span><i></i><span>on</span><i></i><span>every</span><i></i><span>door</span></div>
+  <div class="mark reveal"><span id="bigmark"></span><h2>Two NIST standards seal <b>every block</b>. One signs <b>every swap</b>, <b>every launch</b> and <b>every transfer</b>:</h2></div>
+  <div class="cards">
+    <div class="card"><span class="cap">transactions</span><div><h4>ML-DSA-44</h4><p>Transfers, swaps, token launches, launchpad orders and vault approvals are signed in your browser. Each one carries a 2,420-byte lattice signature the node verifies before anything executes.</p></div><div class="rep">in place of <b>ECDSA and Ed25519</b></div></div>
+    <div class="card"><span class="cap">blocks</span><div><h4>ML-DSA-65</h4><p>The proposer and at least two more validators sign every block hash at the higher security level. Three or more 3,309-byte signatures per block.</p></div><div class="rep">in place of <b>elliptic-curve validator keys</b></div></div>
+    <div class="card"><span class="cap">hybrid blocks</span><div><h4>SLH-DSA</h4><p>Every block is signed a second time with a hash-based scheme that shares no maths with lattices. A block is final only when both families verify.</p></div><div class="rep">in place of <b>trusting one family of maths</b></div></div>
+    <div class="card"><span class="cap">hybrid wallets</span><div><h4>Two-key lock</h4><p>Lock an account and every action from it needs an ML-DSA signature and an SLH-DSA signature. The lock is permanent and applies to the DEX, the launchpad and vaults.</p></div><div class="rep">in place of <b>one key, one point of failure</b></div></div>
+    <div class="card"><span class="cap">hashing</span><div><h4>SHA3-256</h4><p>Addresses, transaction ids, block hashes and the Merkle roots all use SHA3-256, which keeps 128-bit strength against Grover's search.</p></div><div class="rep">addresses are <b>qv1 + SHA3 of the lattice key</b></div></div>
+    <div class="card"><span class="cap">anchoring · optional</span><div><h4>Elysium</h4><p>Blocks are grouped into batches with a root of the block hashes and a root of every account. An operator can post those roots to a QvltSettlement contract on Elysium. This testnet runs with anchoring off.</p></div><div class="rep">an <b>optional</b> public notary for the chain</div></div>
+    <div class="card"><span class="cap">verification</span><div><h4>Your browser</h4><p>Open any block in the explorer and re-check both signature families on your own machine. Open any batch and rebuild its root yourself.</p></div><div class="rep">in place of <b>taking our word for it</b></div></div>
+  </div>
+</div></section>
+
+<section id="dex"><div class="sheet">
+  <div class="labels reveal"><span>the</span><i></i><span>quantum-safe</span><i></i><span>exchange</span></div>
+  <h2 class="disp gap-h reveal">Every swap is sealed with a lattice.</h2>
+  <p class="lead reveal">QuantumDEX is a constant-product pool that lives on the chain itself. There is no elliptic-curve wallet to connect and no approval to sign with one. <b>The panel shows the live pool.</b> Below is what happens between pressing swap and the block sealing.</p>
+  <div class="pay">
+    <div class="frame onchain reveal"><div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="cap">quantumdex · live pool</span><a class="pbtn" style="padding:5px 10px" href="/quantumvault-site/dex">open ↗</a></div><div id="dx"></div>
+      <div class="cap" style="margin-top:22px">signed with</div><div class="chips"><span>ML-DSA-44 per swap</span><span>ML-DSA-65 per block</span><span>SLH-DSA per block</span><span>SHA3-256</span></div>
+      <a class="btn pri" href="/quantumvault-site/dex" style="width:100%;margin-top:22px">Open the QuantumDEX</a></div>
+    <div class="steps">
+      <div class="reveal"><span class="cap">● 01 · sign</span><h5>Your browser signs the order with ML-DSA-44</h5><p>The swap, its minimum output and a nonce are signed with the lattice key your wallet made on your device. The secret never leaves it.</p></div>
+      <div class="reveal"><span class="cap">● 02 · verify</span><h5>The node checks FIPS 204 before the pool moves</h5><p>An order with a missing, wrong or replayed signature is refused. A hybrid-locked wallet must add its SLH-DSA signature too, or the order is refused.</p></div>
+      <div class="reveal"><span class="cap">● 03 · execute</span><h5>The pool prices it on x · y = k</h5><p>tQVLT and tUSD reserves set the price. The 0.30% fee stays in the pool for liquidity providers, pro rata to their share. Slippage beyond your limit cancels the swap.</p></div>
+      <div class="reveal"><span class="cap">● 04 · seal</span><h5>The swap lands in a block signed by two families</h5><p>Validators sign the block with ML-DSA-65 and a genesis validator signs it again with SLH-DSA. Both must verify for the block to be final.</p></div>
+      <div class="reveal"><span class="cap">● 05 · root</span><h5>The batch is rooted</h5><p>The block joins a batch with a Merkle root of its block hashes and of every account. With Elysium anchoring switched on, those roots are posted to the settlement contract; on this testnet they stay sealed on the node.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="launchpad"><div class="wrap">
+  <div class="labels reveal"><span>the</span><i></i><span>token</span><i></i><span>launchpad</span></div>
+  <div class="spread reveal"><span class="disp">Launch a token.</span><span class="disp">Seal it with a lattice.</span></div>
+  <p class="lead reveal">Tokens launch on a bonding curve priced in tQVLT. The launch, every buy and every sell is an ML-DSA-44 signed transaction, so <b>a creator wallet here has no elliptic-curve key to steal.</b> Tech tokens prove they own a public GitHub repository before they get the badge.</p>
+  <div class="sizes reveal">
+    <div><span class="cap">launch fee · burned</span><b id="lpFee">20</b><p>tQVLT, burned when the token is created. One signature, one token, on the curve at once.</p></div>
+    <div><span class="cap">trade fee</span><b id="lpBps">1%</b><p>Half goes to the creator. The other half is burned.</p></div>
+    <div><span class="cap">graduates at</span><b id="lpGrad">8,500</b><p>tQVLT raised on the curve. The final buy is filled up to the line and the rest is refunded.</p></div>
+    <div><span class="cap">tokens launched</span><b id="lpN">0</b><p><span id="lpTech">0</span> verified tech · <span id="lpVol">0</span> tQVLT traded · <span id="lpBurn">0</span> tQVLT burned.</p></div>
+  </div>
+  <div class="frame toks reveal" id="toks"></div>
+  <div class="row reveal" style="justify-content:center;margin-top:34px"><a class="btn pri" href="/quantumvault-site/launchpad">Launch a token</a><a class="pbtn" href="/quantumvault-site/docs#launchpad">how the curve works ↗</a></div>
+</div></section>
+
+<section id="stack"><div class="wrap">
+  <div class="labels reveal"><span>how</span><i></i><span>the</span><i></i><span>vault</span><i></i><span>is</span><i></i><span>built</span></div>
+  <div class="spread reveal"><span class="disp">Its own chain.</span><span class="disp">Optional Elysium anchor.</span></div>
+  <p class="lead reveal">QuantumVault makes its own blocks every four seconds. Batches of blocks can optionally be anchored on Elysium, Hyperliquid's layer 2. <b>The settlement page rebuilds a batch in your browser</b>, and compares it with Elysium once anchoring is on.</p>
+  <div class="cmp frame reveal">
+    <div><span class="cap">L1 · qvault-1</span><h4>QVLT</h4><span class="cap">post-quantum, end to end</span><div class="k" style="margin-top:18px"><span>does</span><b>Blocks, wallet, DEX, launchpad, vaults</b></div><div class="k"><span>signs with</span><b>ML-DSA and SLH-DSA</b></div><div class="k"><span>writes down</span><b>Two roots per batch</b></div></div>
+    <div><span class="cap">L2 · chain 99901</span><h4>Elysium</h4><span class="cap">optional anchor</span><div class="k" style="margin-top:18px"><span>does</span><b>Holds the QvltSettlement contract</b></div><div class="k"><span>enforces</span><b>Order, no gaps, no overlaps, hash-chained</b></div><div class="k"><span>holds funds</span><b>None. The contract is a record</b></div></div>
+    <div><span class="cap">L1 · base layer</span><h4>Hyperliquid</h4><span class="cap">the chain underneath</span><div class="k" style="margin-top:18px"><span>does</span><b>Settles Elysium</b></div><div class="k"><span>link to QuantumVault</span><b>Through Elysium, if anchored</b></div><div class="k"><span>ecosystem</span><b>Where anchoring would settle</b></div></div>
+  </div>
+  <div class="frame bt reveal" id="bt"></div>
+  <div class="row reveal" style="justify-content:center;margin-top:26px"><a class="pbtn" href="/quantumvault-site/settlement">verify a batch ↗</a><span class="cap" id="bstate"></span></div>
+</div></section>
+
+<section id="compare"><div class="wrap">
+  <div class="labels reveal"><span>familiar</span><i></i><span>apps</span><i></i><span>stronger</span><i></i><span>locks</span></div>
+  <div class="spread reveal"><span class="disp">Familiar apps.</span><span class="disp">A harder lock.</span></div>
+  <p class="lead reveal">A wallet, a DEX and a launchpad look the same on every chain. One question separates them once a quantum computer exists: <b>what signed the transaction?</b></p>
+  <div class="cmp frame reveal">
+    <div><span class="cap">quantumvault · qv1</span><h4>Lattice</h4><span class="cap">no known quantum attack</span><div class="k" style="margin-top:18px"><span>a swap is signed with</span><b>ML-DSA-44, NIST FIPS 204</b></div><div class="k"><span>a block is signed with</span><b>ML-DSA-65 and SLH-DSA</b></div><div class="k"><span>signature size</span><b>2,420 bytes</b></div><div class="k"><span>if a quantum computer arrives</span><b>Nothing to migrate</b></div></div>
+    <div><span class="cap">evm chains</span><h4>Curve</h4><span class="cap">solved by shor's algorithm</span><div class="k" style="margin-top:18px"><span>a swap is signed with</span><b>ECDSA on secp256k1</b></div><div class="k"><span>a block is signed with</span><b>Elliptic-curve validator keys</b></div><div class="k"><span>signature size</span><b>65 bytes</b></div><div class="k"><span>if a quantum computer arrives</span><b>Hard fork, every key moved</b></div></div>
+    <div><span class="cap">solana</span><h4>Curve</h4><span class="cap">solved by shor's algorithm</span><div class="k" style="margin-top:18px"><span>a swap is signed with</span><b>Ed25519</b></div><div class="k"><span>a block is signed with</span><b>Ed25519 validator keys</b></div><div class="k"><span>signature size</span><b>64 bytes</b></div><div class="k"><span>if a quantum computer arrives</span><b>Hard fork, every key moved</b></div></div>
+  </div>
+</div></section>
+
+<section id="sizes"><div class="wrap">
+  <div class="labels reveal"><span>the</span><i></i><span>price</span><i></i><span>of</span><i></i><span>post-quantum</span></div>
+  <div class="spread reveal"><span class="disp">Post-quantum</span><span class="disp">has a size.</span></div>
+  <p class="lead reveal">Post-quantum signatures are larger than the elliptic-curve ones they replace. These are the real byte counts the chain carries in every block.</p>
+  <div class="sizes reveal">
+    <div><span class="cap">per transaction</span><b id="zTx">2,420 B</b><p>One ML-DSA-44 signature on every transfer, swap, launch and order. An Ed25519 signature is 64 bytes.</p></div>
+    <div><span class="cap">per validator vote</span><b id="zBk">3,309 B</b><p>One ML-DSA-65 signature from the proposer and from each attesting validator.</p></div>
+    <div><span class="cap">per block · hash-based</span><b id="zSl">7,856 B</b><p>The SLH-DSA-SHA2-128s signature that makes every block hybrid.</p></div>
+    <div><span class="cap">signatures verified so far</span><b id="zSig">…</b><p>Every one of them post-quantum, counted live by the node.</p></div>
+  </div>
+</div></section>
+
+<section id="live"><div class="wrap">
+  <div class="labels reveal"><span>the</span><i></i><span>chain</span><i></i><span>right</span><i></i><span>now</span></div>
+  <div class="spread reveal"><span class="disp">Live.</span><span class="disp">Block <span id="lH">…</span></span></div>
+  <div class="stats reveal"><div><span>blocks</span><b id="n_h">…</b></div><div><span>transactions</span><b id="n_tx">…</b></div><div><span>accounts</span><b id="n_ac">…</b></div><div><span>validators</span><b id="n_v">…</b></div></div>
+  <div class="frame reveal" id="blocks" style="margin-top:20px"></div>
+  <div class="row reveal" style="justify-content:center;margin-top:26px"><a class="pbtn" href="/quantumvault-site/explorer">open explorer ↗</a><a class="pbtn" href="/quantumvault-site/node">run a validator ↗</a></div>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+  <div class="labels reveal"><span>from</span><i></i><span>post-quantum chain</span><i></i><span>to</span><i></i><span>proofs</span></div>
+  <div class="spread reveal"><span class="disp">The</span><span class="disp">roadmap.</span></div>
+  <div class="tline reveal">
+    <div><div class="ph"><b>phase 1</b><span class="live">live</span></div><p><strong>The post-quantum chain.</strong> ML-DSA blocks every four seconds, an open validator set, a browser wallet, an explorer, a public RPC and SDK.</p></div>
+    <div><div class="ph"><b>phase 2</b><span class="live">live</span></div><p><strong>DEX and launchpad.</strong> <a href="/quantumvault-site/dex">QuantumDEX</a>, the <a href="/quantumvault-site/launchpad">launchpad</a> and k-of-n <a href="/quantumvault-site/vault">safes</a>, every action lattice-signed.</p></div>
+    <div><div class="ph"><b>phase 3</b><span class="live">live</span></div><p><strong>Hybrid.</strong> Every block signed by two post-quantum families. Wallets can lock to both.</p></div>
+    <div><div class="ph"><b>phase 4</b><span id="rm4t">now</span></div><p><strong>Optional anchoring.</strong> <span id="rm4">Batches are sealed with their roots. Posting them to Elysium is available to operators and off on this testnet.</span></p></div>
+    <div><div class="ph"><b>phase 5</b><span>next</span></div><p><strong>$QVLT and proofs.</strong> $QVLT as the coin of the chain once the testnet has been battle-tested, then account proofs against the state root.</p></div>
+  </div>
+  <div class="row reveal" style="justify-content:center;margin-top:46px"><a class="pbtn" href="/quantumvault-site/docs">read the docs ↗</a><a class="pbtn" href="/quantumvault-site/rpc">build on it ↗</a></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="labels reveal"><span>things</span><i></i><span>people</span><i></i><span>keep</span><i></i><span>asking</span></div>
+  <div class="spread reveal"><span class="disp">Questions.</span><span class="disp">Answers.</span></div>
+  <div class="faq">
+    <div class="reveal"><h5>What does post-quantum mean here?</h5><p>Every signature the chain accepts comes from a scheme NIST standardised to resist quantum computers. Transactions use ML-DSA-44 and blocks use ML-DSA-65 (both FIPS 204, lattice-based). Every block also carries an SLH-DSA-SHA2-128s signature (FIPS 205, hash-based). Hashing is SHA3-256. <b>There is no ECDSA, Ed25519 or BLS signature anywhere in the protocol.</b></p></div>
+    <div class="reveal"><h5>Is the DEX post-quantum end to end?</h5><p>Yes. A swap is signed with ML-DSA-44 in your browser, verified by the node against FIPS 204 before the pool moves, included in a block that validators sign with ML-DSA-65 and SLH-DSA, and that block joins a batch with Merkle roots. Liquidity adds and removals follow the same path. <a href="/quantumvault-site/dex">Open the DEX</a>.</p></div>
+    <div class="reveal"><h5>How does the launchpad work?</h5><p>A launch costs <span class="lpFeeT">20</span> tQVLT, burned. The token starts on a constant-product bonding curve priced in tQVLT and graduates when the curve has raised <span class="lpGradT">8,500</span> tQVLT. Every trade pays a <span class="lpBpsT">1%</span> fee: half to the creator, half burned. Tech tokens must prove ownership of a public, active GitHub repository by placing their qv1 address in it. Launches and trades are ML-DSA-44 signed. <a href="/quantumvault-site/launchpad">Open the launchpad</a>.</p></div>
+    <div class="reveal"><h5>Why two signature families on every block?</h5><p>ML-DSA rests on lattice problems. SLH-DSA rests only on hash functions. They share no maths, so a weakness found in one family alone cannot forge a block. A block is final only when both verify, and you can check both in your browser from any block in the <a href="/quantumvault-site/explorer">explorer</a>.</p></div>
+    <div class="reveal"><h5>Does it run on Hyperliquid?</h5><p>QuantumVault runs its own chain and produces its own blocks. It is built so an operator can optionally anchor batches on Elysium (chain 99901), Hyperliquid's layer 2, with a small contract that enforces order and chains each batch to the one before. Anchoring is off on this testnet.</p></div>
+    <div class="reveal"><h5>What would be written to Elysium?</h5><p>When anchoring is enabled, per batch: the first and last block height, a SHA3-256 Merkle root of the block hashes in that range, and a SHA3-256 Merkle root of every account (address, tQVLT, tUSD, nonce) after the last block. The contract adds a running hash over all batches. It stores no funds.</p></div>
+    <div class="reveal"><h5>Would Elysium verify the post-quantum signatures?</h5><p>No. Signatures are checked by every QuantumVault node before a transaction or block is accepted, and you can check them yourself in the <a href="/quantumvault-site/explorer">explorer</a>. An Elysium anchor would only record the result, so it cannot be changed afterwards.</p></div>
+    <div class="reveal"><h5>Is there a bridge?</h5><p>Not yet. The settlement contract is a record, not a vault: it cannot hold or move anyone's funds. There is no bridge.</p></div>
+    <div class="reveal"><h5>Where are my keys?</h5><p>In your browser. The wallet makes an ML-DSA-44 keypair on your device and keeps the secret there. Transactions are signed locally and only the signature and public key are sent. Back up the seed from the <a href="/quantumvault-site/wallet">wallet</a> page.</p></div>
+    <div class="reveal"><h5>What are tQVLT and $QVLT?</h5><p>$QVLT is the coin of QuantumVault: it pays gas on every transaction, stakes validators, and is burned by the launchpad on every launch and every trade. On the testnet it runs as tQVLT, which you claim from the faucet in the <a href="/quantumvault-site/wallet">wallet</a>. There is no mainnet token yet. <a href="/quantumvault-site/docs#token">How the coin is used</a>.</p></div>
+    <div class="reveal"><h5>Can I run a validator?</h5><p>Yes. Stake 500 tQVLT and sign block headers with the single-file node or from a browser tab at <a href="/quantumvault-site/node">/node</a>. Rewards are 2 tQVLT plus fees per proposed block and 0.25 tQVLT per attestation.</p></div>
+  </div>
+</div></section>
+
+<section class="follow"><canvas id="rays"></canvas><div class="wrap">
+  <div class="side"><div class="cap" style="margin-bottom:8px">start here</div><a href="/quantumvault-site/dex">DEX</a><a href="/quantumvault-site/launchpad">Launchpad</a><a href="/quantumvault-site/wallet">Wallet</a></div>
+  <div style="text-align:center"><div class="cap" style="margin-bottom:14px">● post-quantum · block <span id="fH">…</span></div><h2>Open the vault</h2><div class="row" style="justify-content:center;margin-top:26px"><a class="btn pri" href="/quantumvault-site/wallet">open the wallet ↗</a><div class="ca" id="ca"></div></div></div>
+  <div class="side" style="text-align:right"><div class="cap" style="margin-bottom:8px">specification</div><p>Algorithms, sizes, API and settlement in the <a href="/quantumvault-site/docs" style="margin:0;font:inherit;color:var(--hi)">docs</a>.</p></div>
+</div></section>
+</div>
+
+<script src="/quantumvault-site/common.js"></script>
+<script>
+const $ = (i) => document.getElementById(i), n = (x, d = 0) => (+x || 0).toLocaleString('en-US', { maximumFractionDigits: d });
+chrome('/'); $('bigmark').innerHTML = LOGO;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('in')), { threshold: 0.1 }); document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+addEventListener('scroll', () => { $('top').style.opacity = Math.max(0, 1 - scrollY / (innerHeight * 0.9)); }, { passive: true });
+
+// hero: a lattice. Two planes of points, floor and ceiling, run toward the viewer; each point is a stippled square whose brightness is thresholded noise.
+const cv = $('field'), g = cv.getContext('2d'); let W, H, dpr = Math.min(2, devicePixelRatio || 1);
+const fit = () => { W = cv.offsetWidth; H = cv.offsetHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); }; fit(); addEventListener('resize', fit);
+const P = new Uint8Array(512); for (let i = 0; i < 256; i++) P[i] = i; for (let i = 255; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [P[i], P[j]] = [P[j], P[i]]; } for (let i = 0; i < 256; i++) P[i + 256] = P[i];
+const fade = (t) => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t, hv = (x, y) => P[P[x & 255] + (y & 255)] / 255;
+const noise = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi; return lerp(lerp(hv(xi, yi), hv(xi + 1, yi), fade(xf)), lerp(hv(xi, yi + 1), hv(xi + 1, yi + 1), fade(xf)), fade(yf)); };
+const COLS = 130, ROWS = 40, DZ = 0.16;
+function draw(now) { const t = now / 1000; g.clearRect(0, 0, W, H);
+  if (scrollY < innerHeight) { const cx = W / 2, cy = H / 2, reach = H * 0.64, sp = t * 0.11, flow = sp % DZ, shift = Math.floor(sp / DZ);
+    for (let side = -1; side <= 1; side += 2) for (let j = ROWS; j >= 0; j--) { const z = 0.78 + j * DZ - flow, gj = j + shift, unit = reach / 5 / z, s = Math.max(1.7, Math.min(8, 6.6 / z));
+      for (let i = 0; i <= COLS; i++) { const x = i - COLS / 2, sx = cx + x * unit; if (sx < -8 || sx > W + 8) continue;
+        const wave = Math.sin(x * 0.3 + t * 0.6) * 0.05 + Math.sin(gj * 0.4 - t * 0.5) * 0.04 + (noise(i * 0.17 + 40, gj * 0.17) - 0.5) * 0.22, off = reach / z * (1 + wave), sy = cy + side * off; if (sy < -8 || sy > H + 8) continue;
+        const clear = Math.min(1, Math.max(0, (off - H * 0.1) / (H * 0.12))); if (!clear) continue;
+        const d = noise(i * 0.13 + side * 9, gj * 0.13 + t * 0.04); if (d < 0.24) continue; const r = hv(i * 7 + 3, gj * 13 + (side > 0 ? 5 : 77));
+        g.globalAlpha = clear * (0.5 + r * 0.5) * Math.min(1, (d - 0.24) * 5); g.fillStyle = r > 0.97 ? '#ffffff' : '#00E5D4'; g.fillRect(sx - s / 2, sy - s / 2, s, s); } }
+    g.globalAlpha = 1; }
+  if (!still) requestAnimationFrame(draw); }
+requestAnimationFrame(draw); if (still) addEventListener('resize', () => requestAnimationFrame(draw));
+
+// threat ledger: record → wait → break
+const A = ['wallet key', 'validator key', 'a DEX swap', 'a token launch'], hex = () => Array.from({ length: 4 }, () => Math.random().toString(16).slice(2, 6).padEnd(4, '0')).join(' ');
+const cell = () => A.map((k, i) => `<div class="lrow"><span>${k}</span><span data-i="${i}">${hex()}</span></div>`).join('');
+let timer; function play() { clearInterval(timer); let yr = 2026; $('yr').textContent = yr; $('phase').textContent = 'record'; $('colA').innerHTML = cell(); $('colB').innerHTML = cell(); $('noteA').textContent = $('noteB').textContent = 'public keys copied and kept';
+  timer = setInterval(() => { if (yr < 2036) { yr++; $('yr').textContent = yr; $('phase').textContent = 'wait'; document.querySelectorAll('#colA span[data-i],#colB span[data-i]').forEach((s) => (s.textContent = hex())); return; }
+    clearInterval(timer); $('phase').textContent = 'break';
+    ['private key derived', 'blocks can be forged', 'signature can be forged', 'creator wallet can be drained'].forEach((v, i) => { const s = $('colA').querySelector(`[data-i="${i}"]`); s.textContent = v; s.className = 'open'; });
+    ['ML-DSA-44 · no known attack', 'ML-DSA-65 + SLH-DSA', 'ML-DSA-44 · no known attack', 'ML-DSA-44 · no known attack'].forEach((v, i) => { const s = $('colB').querySelector(`[data-i="${i}"]`); s.textContent = v; s.className = 'held'; });
+    $('noteA').textContent = 'every published key is a private key'; $('noteB').textContent = 'the same signatures still verify'; }, 420); }
+const lio = new IntersectionObserver((es) => { if (es[0].isIntersecting) { play(); lio.disconnect(); } }, { threshold: 0.5 }); lio.observe(document.querySelector('.ledger')); $('replay').onclick = play;
+
+// live data
+const row = (k, v) => `<div class="lrow"><span>${k}</span><span>${v}</span></div>`;
+async function load() { try { const [s, v, bs, d, lp] = await Promise.all(['/api/stats', '/api/settlement?n=40', '/api/blocks?n=6', '/api/dex', '/api/launchpad'].map((u) => fetch(u).then((r) => r.json())));
+  $('lH').textContent = $('fH').textContent = '#' + n(s.height); $('n_h').textContent = n(s.height); $('n_tx').textContent = n(s.totalTx); $('n_ac').textContent = n(s.accounts); $('n_v').textContent = n(s.validators.length + s.community.length);
+  $('zTx').textContent = n(s.sizes.mldsa44Sig) + ' B'; $('zBk').textContent = n(s.sizes.mldsa65Sig) + ' B'; $('zSl').textContent = n(s.sizes.slhdsa128sSig) + ' B'; $('zSig').textContent = n(s.sigsVerified);
+  const last = d.swaps && d.swaps[0];
+  $('dx').innerHTML = row('pair', d.pair) + row('price', n(d.price, 6) + ' tUSD') + row('tQVLT in pool', n(d.reserves.tQVLT, 2)) + row('tUSD in pool', n(d.reserves.tUSD, 2)) + row('24h volume', n(d.volume24h, 2) + ' tUSD') + row('pool fee', (d.feeBps / 100).toFixed(2) + '%') + row('latest swap', last ? `${n(last.inAmt, 2)} ${last.inSym} → ${n(last.out, 2)} ${last.outSym}` : 'waiting for the first swap') + row('signature per swap', n(s.sizes.mldsa44Sig) + ' bytes');
+  const p = lp.stats.params; $('lpFee').textContent = n(p.launchFee); $('lpBps').textContent = p.feeBps / 100 + '%'; $('lpGrad').textContent = n(p.gradQ); $('lpN').textContent = n(lp.stats.tokens); $('lpTech').textContent = n(lp.stats.tech); $('lpVol').textContent = n(lp.stats.volume); $('lpBurn').textContent = n(lp.stats.burned);
+  document.querySelectorAll('.lpFeeT').forEach((e) => (e.textContent = n(p.launchFee))); document.querySelectorAll('.lpGradT').forEach((e) => (e.textContent = n(p.gradQ))); document.querySelectorAll('.lpBpsT').forEach((e) => (e.textContent = p.feeBps / 100 + '%'));
+  const esc = (x) => String(x).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+  $('toks').innerHTML = lp.tokens.slice(0, 4).map((t) => `<a class="tok" href="/quantumvault-site/launchpad"><img src="${t.image}" alt="" loading="lazy"><span><b>${esc(t.symbol)}</b><small>${esc(t.name)}</small></span><span>${n(t.raised, 1)} tQVLT raised · ${Math.round(t.progress * 100)}%</span><span class="tag ${t.graduated || (t.type === 'tech' && t.tech && t.tech.verified) ? 'on' : ''}">${t.graduated ? 'graduated' : t.type === 'tech' && t.tech && t.tech.verified ? 'tech · verified' : t.type}</span></a>`).join('') || `<div class="tok" style="grid-template-columns:1fr auto"><span>The curve is open. The next token launched appears here.</span><a class="pbtn" style="padding:6px 12px" href="/quantumvault-site/launchpad">launch ↗</a></div>`;
+  $('bt').innerHTML = v.batches.slice(0, 4).map((b) => `<div class="r"><b>#${b.index}</b><span>blocks ${n(b.from)} to ${n(b.to)}</span><span class="tr">${b.blocksRoot}</span><span class="tag ${b.status === 'posted' ? 'on' : ''}">${b.status}</span></div>`).join('') || `<div class="r" style="grid-template-columns:1fr"><span>The first batch is being filled: ${v.open.blocks} of ${v.open.of} blocks.</span></div>`;
+  $('bstate').textContent = v.posting ? `${n(v.posted)} batches posted to Elysium` : v.deployed ? 'contract deployed · this node reads it' : 'batches sealed · Elysium anchoring off';
+  $('rm4t').textContent = v.posted ? 'live' : 'now'; $('rm4t').className = v.posted ? 'live' : ''; $('rm4').innerHTML = v.posted ? `${n(v.posted)} batches posted to Elysium so far, up to block ${n(v.settledHeight)}. <a href="/quantumvault-site/settlement">Verify one ↗</a>` : 'Batches are sealed with their roots. Anchoring them on Elysium is optional and off on this testnet.';
+  $('blocks').innerHTML = bs.map((b) => `<a href="/quantumvault-site/explorer/block/${b.height}" class="blk"><span class="h">#${n(b.height)}</span><span><span class="mono-trunc" style="max-width:min(420px,46vw)">${b.hash}</span><br><span class="x">${b.proposerName} · ${b.txCount} tx · ${b.sigs} lattice sigs + 1 hash-based</span></span><span class="x">${ago(b.time)}</span></a>`).join('');
+  const ca = $('ca'); ca.innerHTML = `<span class="cap">$QVLT</span><code>${s.mint || 'contract address at launch'}</code>`; ca.onclick = () => s.mint && copy(s.mint); } catch (e) { console.error(e); } }
+load(); setInterval(load, 4000);
+
+// footer rays
+const rc = $('rays'), rg = rc.getContext('2d'); const rays = Array.from({ length: 22 }, (_, i) => ({ a: (i / 22) * Math.PI * 2 + Math.random() * 0.2, r0: 0.28 + Math.random() * 0.12, len: 0.18 + Math.random() * 0.25 }));
+(function ray(now) { const w = rc.width = rc.offsetWidth, h = rc.height = rc.offsetHeight, cx = w / 2, cy = h / 2, R = Math.max(w, h), t = now / 9000; rg.strokeStyle = 'rgba(0,229,212,.6)'; rg.lineWidth = 1.4;
+  for (const r of rays) { const a = r.a + t * 0.15; rg.beginPath(); rg.moveTo(cx + Math.cos(a) * R * r.r0, cy + Math.sin(a) * R * r.r0 * 0.7); rg.lineTo(cx + Math.cos(a) * R * (r.r0 + r.len), cy + Math.sin(a) * R * (r.r0 + r.len) * 0.7); rg.stroke(); }
+  if (!still) setTimeout(() => requestAnimationFrame(ray), 60); })(0);
+</script></body></html>

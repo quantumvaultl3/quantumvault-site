@@ -1,0 +1,4 @@
+/snapshots/*
+  Content-Type: application/json
+/api/*
+  Content-Type: application/json

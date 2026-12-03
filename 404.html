@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>QuantumVault</title>
+<script>
+(function(){
+  const BASE = "/quantumvault-site";
+  let p = location.pathname;
+  if (BASE && p.startsWith(BASE)) p = p.slice(BASE.length);
+  const routes = {
+    '/':'/index.html','/settlement':'/settlement.html','/explorer':'/explorer.html','/wallet':'/wallet.html',
+    '/docs':'/docs.html','/validators':'/validators.html','/points':'/points.html','/scan':'/scan.html',
+    '/forge':'/forge.html','/dex':'/dex.html','/vault':'/vault.html','/node':'/node.html','/rpc':'/rpc.html',
+    '/launchpad':'/launchpad.html'
+  };
+  let target = routes[p];
+  if (!target && p.startsWith('/explorer/')) target = '/explorer.html';
+  if (!target && p.startsWith('/scan/')) target = '/scan.html';
+  if (!target && p.startsWith('/docs')) target = '/docs.html';
+  if (target) {
+    // Keep the visible path; fetch the page and replace, so explorer can read pathname
+    fetch((BASE||'') + target).then(r => r.text()).then(html => {
+      document.open(); document.write(html); document.close();
+    });
+  } else {
+    location.replace((BASE||'') + '/');
+  }
+})();
+</script>

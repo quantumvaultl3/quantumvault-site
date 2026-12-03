@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head>
+<base href="/quantumvault-site/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Docs · QuantumVault</title><link rel="icon" href="/quantumvault-site/favicon.svg"><link rel="stylesheet" href="/quantumvault-site/qvault.css">
+<style>
+.doc{display:grid;grid-template-columns:220px 1fr;gap:56px;padding-top:50px}
+.toc{position:sticky;top:96px;align-self:start;display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--mu)}.toc a:hover{color:var(--or)}
+article h2{font-size:32px;letter-spacing:-.02em;margin:58px 0 14px;scroll-margin-top:90px}article h2:first-of-type{margin-top:0}
+article p,article li{color:var(--mu);line-height:1.75;font-size:16px;margin-top:12px}article b{color:var(--tx)}article ul{padding-left:20px}
+article pre{background:#000000;border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-family:'JetBrains Mono';font-size:13px;color:var(--or2);overflow-x:auto;margin-top:16px;line-height:1.7}
+article table{margin-top:16px}
+.faq{border-top:1px solid var(--line);padding:18px 0}.faq b{display:block;font-size:17px}
+@media(max-width:900px){.doc{grid-template-columns:1fr}.toc{display:none}}
+</style></head><body>
+<main class="wrap doc"><nav class="toc"><span class="kick">Docs</span><a href="#what">What is QuantumVault</a><a href="#why">Why post-quantum</a><a href="#crypto">Cryptography</a><a href="#hybrid">Hybrid blocks</a><a href="#layer">Batches and optional anchoring</a><a href="#consensus">Consensus</a><a href="#tx">Transactions</a><a href="#wallet">Wallet</a><a href="#dex">QuantumDEX</a><a href="#launchpad">Launchpad</a><a href="#api">Node API</a><a href="#token">$QVLT</a><a href="#faq">FAQ</a></nav>
+<article>
+<h2 id="what">What is QuantumVault</h2>
+<p>QuantumVault is a post-quantum chain, a vault for your keys against quantum computers, and it is a chain where <b>no elliptic-curve cryptography is used to sign anything</b>. Blocks, validator attestations and user transactions are all signed with ML-DSA, the lattice-based digital signature standard NIST published as FIPS 204 in August 2024. Hashing is SHA3-256. Every block also carries a second signature made with SLH-DSA (NIST FIPS 205), which relies on hash functions alone, so a block is protected by two unrelated kinds of mathematics.</p>
+<p>The testnet (<b>qvault-1</b>) is live: blocks every 4 seconds, a public explorer, a browser wallet, a faucet, a <a href="#dex" style="color:var(--or)">DEX</a> and a <a href="#launchpad" style="color:var(--or)">launchpad</a>. Operators can optionally anchor its batches to a QvltSettlement contract on Elysium (chain 99901); anchoring is off by default.</p>
+<h2 id="why">Why post-quantum</h2>
+<p>Bitcoin and Ethereum sign with ECDSA/Schnorr over secp256k1; Solana and NEAR use Ed25519. All of them rest on the elliptic-curve discrete-log problem, which Shor's algorithm solves efficiently on a large fault-tolerant quantum computer. Once a public key is visible on-chain, such a machine could derive the private key.</p>
+<p>Signed data recorded today stays on-chain forever, so the risk is "harvest now, break later". Moving to post-quantum signatures has to happen before that hardware exists.</p>
+<h2 id="crypto">Cryptography</h2>
+<table><thead><tr><th>Use</th><th>Scheme</th><th>Public key</th><th>Signature</th><th>NIST level</th></tr></thead><tbody>
+<tr><td>User transactions</td><td>ML-DSA-44</td><td>1,312 B</td><td>2,420 B</td><td>2</td></tr>
+<tr><td>Blocks &amp; attestations</td><td>ML-DSA-65</td><td>1,952 B</td><td>3,309 B</td><td>3</td></tr>
+<tr><td>Blocks, second signature</td><td>SLH-DSA-SHA2-128s</td><td>32 B</td><td>7,856 B</td><td>1</td></tr>
+<tr><td>Hashes, addresses, tx root</td><td>SHA3-256</td><td>—</td><td>—</td><td>—</td></tr></tbody></table>
+<p>ML-DSA's security rests on the Module-LWE and Module-SIS lattice problems, for which no efficient quantum algorithm is known. Node signatures use the platform's native FIPS 204 implementation; browser wallets use the audited open-source <b>@noble/post-quantum</b> library. Both produce standard-encoded keys and signatures, so a wallet signature is verified natively by the node.</p>
+<h2 id="hybrid">Hybrid blocks</h2>
+<p>ML-DSA is a structured-lattice scheme. SLH-DSA is built only from a hash function, the most conservative assumption in cryptography. Each genesis validator holds one key of each kind, and both sign the same block hash. A block is accepted only when the lattice signatures and the hash-based signature all verify, so a future weakness in either family alone cannot forge a block.</p>
+<p>This is the hybrid setup recommended for post-quantum systems: do not rest everything on one assumption. The hash-based signature is 7,856 bytes and takes about half a second to make, which is why it is used once per block and not on every transaction. Transactions and community attestations are signed with ML-DSA. Open any block in the <a href="/quantumvault-site/explorer" style="color:var(--or)">explorer</a> and press "Verify both families in this browser" to check the two signatures yourself.</p>
+<h2 id="layer">Batches and optional anchoring</h2>
+<p>QuantumVault produces its own blocks. Blocks are grouped into batches that can optionally be anchored on Elysium. When a batch is full the node seals it, which fixes two values:</p>
+<table><thead><tr><th>Value</th><th>What it commits to</th></tr></thead><tbody>
+<tr><td>blocksRoot</td><td>SHA3-256 Merkle root of the block hashes in the batch, in height order</td></tr>
+<tr><td>stateRoot</td><td>SHA3-256 Merkle root of every account after the last block. A leaf is <code>SHA3-256("address:tQVLT:tUSD:nonce")</code> with amounts to nine decimals, sorted by address</td></tr></tbody></table>
+<p>In both trees a pair of nodes is hashed together and an odd node is carried up unchanged. With anchoring enabled, the sequencer then calls <code>postBatch(index, fromHeight, toHeight, blocksRoot, stateRoot)</code> on QvltSettlement. The contract accepts a batch only if its index is the next one and its first height follows the last settled height, so there can be no gap, overlap or replay, and it stores <code>chainHash = keccak256(previous chainHash, index, fromHeight, toHeight, blocksRoot, stateRoot)</code> so each batch commits to all earlier ones.</p>
+<p>What anchoring would give you: once a batch is on Elysium, nobody can change which blocks or balances it described, and everyone reads the same record. What it does not do: Elysium does not re-verify the lattice signatures, and there is no bridge. The contract holds no funds. The <a href="/quantumvault-site/settlement" style="color:var(--or)">settlement page</a> rebuilds any recent batch in your browser and compares it with the contract, reading Elysium's RPC directly.</p>
+<p>A node that loses its state reads the contract when it starts and resumes above the settled height, so a height that was settled is never produced again.</p>
+<h2 id="consensus">Consensus</h2>
+<p>Four genesis validators (Strongbox, Keystone, Deadbolt, Bulwark) each hold an ML-DSA-65 key, and the set is open: anyone can stake 500 tQVLT and run <b>qvlt-node.js</b> to join (see <a href="/quantumvault-site/validators">Validators</a>). Proposers rotate round-robin across every online validator each 4-second slot. The pending header is published at <b>/api/pending</b>; nodes recompute its SHA3-256 hash and sign it with ML-DSA-65 within 2.6 s. A community proposer that misses its slot is skipped and a genesis validator fills it.</p>
+<pre>header = { height, prev, time, txRoot, proposer, txCount }
+hash   = SHA3-256(canonical(header))
+block  = header + ML-DSA-65 proposer sig + attestations + SLH-DSA sig
+final  ⇔ proposer sig valid AND ≥ 2 of 3 attestations valid
+        AND hash-based sig valid</pre>
+<p>Every signature is verified before the block is appended; a block that fails is dropped and its transactions return to the mempool. The proposer earns a 2 tQVLT block reward plus all fees; each included attestation earns 0.25 tQVLT.</p>
+<h2 id="tx">Transactions</h2>
+<pre>body = canonical({ amount, chain:"qvault-1", fee, from, nonce, to })
+sig  = ML-DSA-44.sign(sk, body)
+tx   = body + pub (1,312 B) + sig (2,420 B)</pre>
+<ul><li>The node checks that SHA3-256(pub) matches the <b>from</b> address, then verifies the signature against the body.</li><li>The nonce must equal the account's next nonce, which stops replays.</li><li>The <b>chain</b> field binds the signature to this network.</li><li>Network fee: 0.001 tQVLT.</li></ul>
+<h2 id="wallet">Wallet</h2>
+<p>The wallet at <a href="/quantumvault-site/wallet" style="color:var(--or)">/wallet</a> generates a 32-byte random seed with the browser's secure RNG and derives an ML-DSA-44 keypair from it. The seed is stored only in this browser; back it up with <b>Reveal seed</b>. Addresses look like:</p>
+<pre>qv1 + first 20 bytes of SHA3-256(public key)  →  qv1c0ffee…</pre>
+<p>The faucet credits 1,000 tQVLT per address per hour.</p>
+<h2 id="dex">QuantumDEX</h2>
+<p>The DEX at <a href="/quantumvault-site/dex" style="color:var(--or)">/dex</a> is a constant-product pool (x · y = k) for tQVLT and tUSD that runs inside the chain. It is post-quantum from the first step to the last:</p>
+<ul><li><b>Signed in the browser.</b> A swap, an add or a remove is a message with its amount, minimum output and a DEX nonce, signed with ML-DSA-44. A 2,420-byte signature travels with it.</li>
+<li><b>Verified before the pool moves.</b> The node runs FIPS 204 verification first. A wrong, missing or replayed signature is refused. A hybrid-locked account must add its SLH-DSA signature as well.</li>
+<li><b>Priced by the pool.</b> The fee is 0.30% and stays in the pool for liquidity providers, pro rata to their shares. If the output would fall below your minimum, the swap is cancelled.</li>
+<li><b>Sealed and rooted.</b> Every DEX action is written into the next block, which validators sign with ML-DSA-65 and SLH-DSA, and the block joins a batch with a Merkle root (anchored on Elysium when enabled).</li></ul>
+<p>The faucet credits 50 tUSD with every claim, so a new wallet can trade both sides.</p>
+<h2 id="launchpad">Launchpad</h2>
+<p>The launchpad at <a href="/quantumvault-site/launchpad" style="color:var(--or)">/launchpad</a> creates tokens on the chain itself. A launch and every trade is an ML-DSA-44 signed transaction.</p>
+<ul><li><b>Supply.</b> 1,000,000,000 tokens per launch. 793,100,000 are sold on the curve.</li>
+<li><b>Curve.</b> Constant product with virtual reserves of 3,000 tQVLT and 1,073,000,000 tokens, so the price starts low and rises with every buy.</li>
+<li><b>Graduation.</b> The curve is complete when it has raised 8,500 tQVLT. The buy that crosses the line is filled up to it and the remainder is refunded.</li>
+<li><b>Fees.</b> 20 tQVLT to launch, all burned. 1% on every trade: half to the creator, half burned.</li>
+<li><b>Creator's opening buy.</b> Optional, at most 2,000 tQVLT, in the same signed launch.</li>
+<li><b>Tech launches.</b> The repository must be public, not a fork and pushed to within the last 180 days, and its README or a <code>qvlt.txt</code> file must contain the launcher's qv1 address. The check is repeated every 12 hours.</li></ul>
+<h2 id="api">Node API</h2>
+<pre>GET  /api/stats              chain stats, validators, algorithms
+GET  /api/blocks?n=20        latest blocks
+GET  /api/block/:height|hash full block incl. every signature
+GET  /api/tx/:hash           transaction
+GET  /api/account/:qv1…     balance, nonce, history
+POST /api/tx                 submit signed transaction
+POST /api/faucet             { address }
+GET  /api/live               server-sent events, one per block</pre>
+<h2 id="token">$QVLT</h2>
+<p>$QVLT is the coin of QuantumVault. Its contract address is shown on the front page with a copy button once it launches. On the testnet the coin runs as tQVLT, claimed from the faucet, and it does four jobs:</p>
+<ul><li><b>Gas.</b> Every transfer, swap and vault payment pays a fixed fee of 0.001. The fee goes to the validator that proposes the block.</li>
+<li><b>Validator stake.</b> Running a validator takes a stake of 500. A proposer earns 2 per block plus every fee inside it, and 0.25 per attestation.</li>
+<li><b>Launch burn.</b> Launching a token on the <a href="/quantumvault-site/launchpad">launchpad</a> costs 20, and all of it is burned.</li>
+<li><b>Trade burn.</b> Every launchpad buy and sell pays a 1% fee. Half goes to the token's creator and half is burned.</li></ul>
+<p>Launchpad fees are paid in the coin itself, so they are burned directly with no buyback step. The running total is shown on the launchpad page as "tQVLT burned".</p>
+<h2 id="faq">FAQ</h2>
+<div class="faq"><b>Is quantum resistance real or marketing?</b><p>Real. ML-DSA is a published NIST standard and every signature on this network is one. Open any block in the explorer to see the full ML-DSA-65 signatures and their byte sizes.</p></div>
+<div class="faq"><b>What if lattice cryptography is weakened one day?</b><p>Blocks do not depend on lattices alone. Every block carries a second signature made with SLH-DSA, which relies only on hash functions, and a block is final only when both verify. See <a href="#hybrid" style="color:var(--or)">Hybrid blocks</a>.</p></div>
+<div class="faq"><b>Why are signatures so much bigger?</b><p>Lattice signatures trade size for quantum security: 2,420 bytes versus 64 for Ed25519. QVLT is designed around that size from the start.</p></div>
+<div class="faq"><b>Does the server ever see my key?</b><p>No. Keys are generated and used in your browser. The node only receives your public key and signature.</p></div>
+<div class="faq"><b>Which network is this?</b><p>qvault-1, the QuantumVault testnet. Gas is paid in tQVLT, the testnet form of $QVLT, which comes from the faucet. Optional batch anchoring targets Elysium, chain 99901, and is off by default.</p></div>
+<div class="faq"><b>Is there a bridge to Elysium?</b><p>No. The optional settlement contract only records batches and holds no funds. There is no bridge.</p></div>
+<div class="faq"><b>Why ML-DSA and not SPHINCS+ or Falcon?</b><p>ML-DSA is NIST's primary general-purpose signature standard, with fast signing and verification. SLH-DSA (SPHINCS+) signatures are larger and slower; Falcon needs delicate floating-point sampling.</p></div>
+</article></main>
+<script src="/quantumvault-site/common.js"></script><script>chrome('/docs')</script></body></html>

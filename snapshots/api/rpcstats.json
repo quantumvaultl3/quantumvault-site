@@ -1,0 +1,1 @@
+{"calls":1,"methods":["qvlt_chainId","qvlt_blockNumber","qvlt_getBlock","qvlt_getBalance","qvlt_getAccount","qvlt_getTransaction","qvlt_sendTransaction","qvlt_requestFaucet","qvlt_estimateFee","qvlt_verify","qvlt_getValidators","qvlt_getPending","qvlt_getPool","qvlt_getVault","qvlt_getSettlement","qvlt_getBatch","qvlt_algorithms"]}
