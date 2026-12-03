@@ -1,6 +1,6 @@
 // qvlt.js: the QVLT SDK. One ES module, no build step. Works in browsers and Node 18+.
-//   import { QVLT, wallet } from 'https://quantumvault.invalid/qvlt.js';
-//   const qvlt = new QVLT();                       // defaults to https://quantumvault.invalid/rpc
+//   import { QVLT, wallet } from 'https://quantumvaultl3.github.io/quantumvault-site/qvlt.js';
+//   const qvlt = new QVLT();                       // defaults to https://quantumvaultl3.github.io/quantumvault-site/rpc
 //   await qvlt.blockNumber();
 //   const w = await wallet();                    // new ML-DSA-44 wallet (or wallet(seedHex) to restore)
 //   await qvlt.send(w, 'qv1…', 25);              // signs ML-DSA-44 locally, submits via qvlt_sendTransaction
@@ -18,7 +18,7 @@ export async function wallet(seedHex) {
 }
 
 export class QVLT {
-  constructor(url = (typeof location !== 'undefined' && /qvlt|localhost/.test(location.host) ? location.origin : 'https://quantumvault.invalid') + '/rpc') { this.url = url; this.id = 0; }
+  constructor(url = (typeof location !== 'undefined' && /qvlt|localhost/.test(location.host) ? location.origin : 'https://quantumvaultl3.github.io/quantumvault-site') + '/rpc') { this.url = url; this.id = 0; }
   async call(method, ...params) { const r = await (await fetch(this.url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: ++this.id, method, params }) })).json();
     if (r.error) throw Object.assign(new Error(r.error.message), { code: r.error.code }); return r.result; }
   chainId() { return this.call('qvlt_chainId'); }

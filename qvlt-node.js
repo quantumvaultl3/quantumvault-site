@@ -6,7 +6,7 @@
 //   node qvlt-node.js --exit     unstake and leave the set
 'use strict';
 const crypto = require('crypto'), fs = require('fs'), path = require('path');
-const RPC = process.env.QVLT_RPC || 'https://quantumvault.invalid';
+const RPC = process.env.QVLT_RPC || 'https://quantumvaultl3.github.io/quantumvault-site';
 const KEYFILE = process.env.QVLT_KEY || path.join(process.cwd(), 'qvlt-validator.json');
 const CHAIN = 'qvault-1';
 if (+process.versions.node.split('.')[0] < 24) { console.error('Node 24+ required (native ML-DSA). You have ' + process.version); process.exit(1); }
